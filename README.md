@@ -8,7 +8,9 @@ Studiowick gives a small studio a shared task board, a Markdown library and an o
 
 ## Start on your computer
 
-Install [Bun 1.5.0](https://bun.com/docs/installation). For team work, choose **Use this template** on GitHub and clone your new private repository. Files in a public repository stay public even if your app requires sign-in.
+Install [Bun 1.5.0](https://bun.com/docs/installation). That's all you need to run the app locally. [Why Bun?](#why-we-use-bun)
+
+For your team, choose **Use this template** on GitHub and clone your new private repository. Files in a public repository stay public even if your app requires sign-in.
 
 To try the print sale example in a local checkout, run
 
@@ -48,7 +50,13 @@ Local tasks, comments and test members live in `.local/preview.sqlite`. A hosted
 | `bun run verify` | Check types, lint, formatting, tests, the browser build and local startup. |
 | `bun run cf:deploy --dry-run` | Package the Worker and inspect its bindings offline. |
 
-For development and hosting, install [Node.js](https://nodejs.org/) 24.22 or later in the 24.x series, or 26.12 or later in the 26.x series. Recorder tests also need FFmpeg and a separate install in `recorder/`. See [Contributing](CONTRIBUTING.md).
+## Why we use Bun
+
+We chose Bun for fast installs and short rebuilds. Its [package manager](https://bun.com/docs/pm/cli/install) caches dependencies between installs. Build speed matters because `bun start` rebuilds the browser app each time you launch the preview. Bun includes a [bundler](https://bun.com/docs/bundler) and runs the TypeScript server directly. A Node.js setup would need a separate bundler.
+
+The preview and the hosted app share [the same request handlers](src/router.ts). Cloudflare runs the app and its recording queue on [workerd](https://github.com/cloudflare/workerd). For on-demand recording, a [separate Worker](recorder/host/worker.ts) starts a [container](recorder/Dockerfile) that runs the Discord bot on the same Bun version you use locally.
+
+To run the main app's tests or deploy to Cloudflare, install [Node.js](https://nodejs.org/) 24.22 or later in the 24.x series, or 26.12 or later in the 26.x series. Recorder tests need FFmpeg and a separate install in `recorder/`. See [Contributing](CONTRIBUTING.md).
 
 ## License
 
