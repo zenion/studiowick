@@ -652,6 +652,8 @@ a.doc-crumb:hover {
   gap: 15px;
 }
 .connect pre {
+  margin: 0;
+  user-select: all;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

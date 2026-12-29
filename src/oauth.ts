@@ -38,7 +38,7 @@ function permittedRedirect(uri: unknown, env: Bindings) {
       uri,
     )
   }
-  // Codex binds a random port. The provider separately checks the client's
+  // Desktop clients can bind a random port. The provider separately checks the client's
   // registered host and path, PKCE challenge and code-exchange redirect.
   return /^http:\/\/(localhost|127\.0\.0\.1|\[::1\]):\d{1,5}\/callback(\/[A-Za-z0-9_-]+)?$/.test(uri)
 }
@@ -201,7 +201,8 @@ function provider(env: Bindings) {
       if (!Array.isArray(urls) || !urls.length || !urls.every((uri) => permittedRedirect(uri, env))) {
         return {
           code: 'invalid_redirect_uri',
-          description: 'Use the configured ChatGPT callback or a Codex loopback callback.',
+          description:
+            'Use a loopback callback such as http://127.0.0.1:8080/callback or the configured HTTPS callback.',
         }
       }
     },

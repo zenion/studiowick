@@ -319,9 +319,17 @@ function Team() {
   )
 }
 function Connect({ close, designSessions }: { close: () => void; designSessions: boolean }) {
-  const { notify, canEdit } = useStudio()
+  const { canEdit } = useStudio()
+  const [copyStatus, setCopyStatus] = useState('')
   const endpoint = location.origin + '/mcp'
-  const command = `codex mcp add studiowick --url ${endpoint} --oauth-resource ${endpoint} --oauth-client-registration dcr`
+  async function copyEndpoint() {
+    try {
+      await navigator.clipboard.writeText(endpoint)
+      setCopyStatus('MCP URL copied')
+    } catch {
+      setCopyStatus('Select the URL above and copy it manually.')
+    }
+  }
   return (
     <Modal title="Use in chat" close={close}>
       <div className="connect">
@@ -331,36 +339,26 @@ function Connect({ close, designSessions }: { close: () => void; designSessions:
             <X size={18} />
           </button>
         </div>
-        <p>
-          Run this command once and sign in with GitHub. Select Stay connected for up to 30 days of access.
-          {canEdit && ' To let Codex manage tasks, allow task changes when prompted.'}
-        </p>
-        <pre>{command}</pre>
-        <button
-          className="btn"
-          onClick={() =>
-            navigator.clipboard.writeText(command).then(
-              () => {
-                close()
-                notify('Codex command copied')
-              },
-              () => alert('Select the command above to copy it.'),
-            )
-          }
-        >
-          Copy command
-        </button>
-        <p>For a compatible ChatGPT workspace, add a custom MCP server using OAuth.</p>
+        <p>Add this server in your agent's MCP settings. Choose Streamable HTTP and OAuth.</p>
         <pre>{endpoint}</pre>
+        <button className="btn primary" onClick={copyEndpoint}>
+          Copy MCP URL
+        </button>
+        {copyStatus && <p role="status">{copyStatus}</p>}
+        <p>
+          Sign in with GitHub and check the client name. Select <strong>Stay connected</strong> for up to 30 days
+          of access.
+        </p>
+        <p>
+          Your agent can read published docs and tasks.
+          {canEdit && ' Choose whether it can edit tasks when you connect.'}
+        </p>
         {designSessions && (
-          <p>
-            Grant recording access separately to share transcripts, summaries and your review notes with the
-            assistant.
-          </p>
+          <p>Grant recording access separately to share transcripts, summaries and your private review notes.</p>
         )}
         <h3>Try asking</h3>
         <p>Which tasks are in progress? Show the owner and latest note for each.</p>
-        {designSessions && <p>When did we discuss the launch date? Link to the timestamps.</p>}
+        {designSessions && <p>Find the launch date in the meeting transcript and link to the timestamp.</p>}
       </div>
     </Modal>
   )

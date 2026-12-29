@@ -78,9 +78,12 @@ Automated builds can supply `STUDIO_WORKER`, `STUDIO_REPO`, `STUDIO_BRANCH`, `ST
 
 ## Connect an assistant
 
-1. In the hosted app, open **Use in chat** in the sidebar. Select **Copy command** and run it in a terminal with the Codex CLI installed.
-2. Sign in with an invited GitHub account. Check the client name and destination before you connect.
-3. Choose the permissions below, then select **Connect**. For a first test, ask Codex to find a project brief and list the open tasks linked to it.
+Use an agent that supports remote MCP over Streamable HTTP and OAuth.
+
+1. In the hosted app, open **Use in chat** in the sidebar and select **Copy MCP URL**.
+2. Add a remote MCP server in your agent's settings. Paste the URL, such as `https://team.example.com/mcp`, and choose OAuth. If the agent asks for an OAuth resource, use the same URL.
+3. Sign in with an invited GitHub account. Check the client name and destination, choose the permissions below and select **Connect**.
+4. Ask your agent to find a project brief and list the open tasks linked to it.
 
 | Permission | What the client can do |
 | --- | --- |
@@ -92,6 +95,10 @@ Search covers documents and tasks by default. Once you've [shared a transcribed 
 
 > Find the part of the review transcript where we discussed shadows. Link to the timestamp and show me what the current lighting brief says.
 
-For other compatible MCP clients, replace the hostname in `https://team.example.com/mcp` with your own. The server accepts a loopback OAuth callback under `/callback` or the default ChatGPT connector callback. If your ChatGPT client provides a dedicated callback, set `STUDIO_CHATGPT_REDIRECT_URI` to that exact ChatGPT URL at build time.
-
 The server checks membership on every call. Remove a member on Team to cut off their web and MCP access. Manage any direct GitHub access separately.
+
+### Check client compatibility
+
+If sign-in fails, check that the agent sends the exact `/mcp` URL as its OAuth resource and uses PKCE with S256. The server supports dynamic client registration and client ID metadata documents.
+
+Desktop clients can use a loopback callback such as `http://127.0.0.1:4919/callback`. The port can vary. Clients with a fixed callback on another domain need an [explicitly supported redirect](../src/oauth.ts). The template accepts the default ChatGPT connector callback. If your ChatGPT client provides a dedicated callback, set `STUDIO_CHATGPT_REDIRECT_URI` to that exact ChatGPT URL at build time.
