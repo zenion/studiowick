@@ -1,14 +1,20 @@
 # Studiowick
 
-Studiowick is an open-source template for small studios building their own project workspace. One search covers your task board, Markdown briefs and transcripts from Discord reviews.
+Studiowick is an open-source template for small studios building their own project workspace. Search your studio's Markdown docs, tasks and Discord meeting transcripts in the app or [ask Codex to search them through MCP](guides/hosting.md#connect-an-assistant).
 
-Create a task called *Soften the shadows* from the lighting section of a brief. The artist who picks it up can jump straight back to that section from the board. If your team opts to record and transcribe the review, anyone with recording access can search for `shadows` and play the original feedback.
+## Ask Codex what the team agreed to
+
+An artist can open *Soften the shadows* on the board and follow its link back to the lighting brief. Once your team [records and transcribes a Discord review](guides/recordings.md), you can ask Codex which requests still need a task.
+
+> Compare the lighting brief and our open tasks with the Discord review transcript. Which changes did we agree on but leave off the board? Link each one to the timestamp and list suggestions separately.
+
+Open **Use in chat** in the hosted app to connect Codex. It can read published docs and tasks by default. If you enable recording access, it can also read transcripts, summaries and your private review notes. You can grant task edits separately.
 
 ## When to build on Studiowick
 
 If your studio writes briefs in Markdown, Studiowick can read them directly from your GitHub repository. The template handles sign-in, permissions and search, so your developer can start by [adding a dashboard view for urgent tasks that need an owner](guides/customize.md#add-a-dashboard-view).
 
-For a shared workspace, someone on your team needs to maintain a Cloudflare deployment and two GitHub Apps. If you just want to assign and track work, a managed task board is simpler.
+[Cloudflare and GitHub](guides/hosting.md) are the quickest way to share the workspace because the template includes setup scripts for both. You or your coding agent can [adapt the app to another host or sign-in provider](guides/customize.md#change-hosts-or-sign-in-providers). If you just want to assign and track work, a managed task board is simpler.
 
 [Create a repository from this template](https://github.com/zenion/studiowick/generate) · [Team hosting](guides/hosting.md) · [Discord recorder](recorder/README.md) · [Customize the app](guides/customize.md)
 
@@ -43,7 +49,7 @@ Local mode signs you in as the owner. Keep it on a trusted computer and leave th
 | Share a board with your team | [Host the app](guides/hosting.md) on Cloudflare and invite people by GitHub username. |
 | Record a call | [Set up the Discord bot](recorder/README.md) in a private channel. Everyone must agree before the bot starts recording. |
 | Find a quote from a meeting | [Add a transcript](guides/recordings.md) and follow a timestamp back to the audio. |
-| Connect an assistant | [Enable an MCP client](guides/hosting.md#connect-an-assistant) with read access. Grant task edits and recording access separately. |
+| Connect Codex or another MCP client | [Set up the connection](guides/hosting.md#connect-an-assistant) and choose what the client can read or change. |
 | Add a view or change the data model | Follow the [code guide](guides/customize.md). |
 
 Local tasks, comments and test members live in `.local/preview.sqlite`. A hosted team starts with its own database. By default the recorder saves audio to disk. Configure uploads, transcription and summaries separately.

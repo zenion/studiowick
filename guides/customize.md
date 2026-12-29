@@ -53,6 +53,15 @@ Replace `<WorkList />` in the overview with `<><NeedsOwner /><WorkList /></>`. C
 | Local server | [preview.ts](../scripts/preview.ts), [database.ts](../scripts/database.ts) | Loopback HTTP server, filesystem reads and SQLite |
 | Hosted server | [cloudflare.config.ts](../cloudflare.config.ts), [oauth.ts](../src/oauth.ts) | Cloudflare bindings and Worker entry point |
 
+## Change hosts or sign-in providers
+
+The [setup scripts](hosting.md) target Cloudflare and GitHub. Moving to another provider takes code changes. If you're working with a coding agent, tell it which services you want to keep and ask it to start with one change.
+
+- **Move the server.** Use [the Worker configuration](../cloudflare.config.ts) to list the services your workspace uses. Start with HTTP requests, the D1 database and the KV store for OAuth grants. Keep the [app routes](../src/router.ts) and [MCP tools](../src/mcp.ts) as you adapt the [Worker entry point](../src/oauth.ts). If you use recordings, account for file storage and background processing too.
+- **Change sign-in.** Start with [sign-in and invitations](../src/auth.ts) and [GitHub account lookups](../src/github.ts). Map each existing member to a stable ID from the new provider. You can keep the separate GitHub App that reads Markdown. Check the [MCP consent flow](../src/oauth.ts) against the new identities.
+
+Test with a separate workspace. Check that a viewer can read a brief, that the same viewer can't edit tasks and that removing a member revokes web and MCP access. The [sign-in tests](../src/auth.test.ts) and [MCP tests](../src/oauth.test.ts) cover these cases. Keep the local preview on loopback because it signs every visitor in as the owner.
+
 ## Change stored data
 
 Add a migration under [sql/](../sql/) that sorts after the existing files. The local adapter runs this folder on startup. Hosted D1 tracks applied filenames. Use repeatable statements for local startup and test the migration against an existing database as well as a fresh one.

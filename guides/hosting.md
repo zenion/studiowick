@@ -1,6 +1,8 @@
 # Host a team workspace
 
-Use this guide when several people need the same board. A Cloudflare Worker serves the app and its MCP endpoint. D1 holds team data and search indexes. Workers KV stores OAuth grants. A read-only GitHub App fetches the Markdown from a private repository. A second GitHub App handles sign-in.
+This guide follows the template's default setup. If your studio has its own infrastructure or sign-in system, see [Change hosts or sign-in providers](customize.md#change-hosts-or-sign-in-providers).
+
+A Cloudflare Worker serves the app and its MCP endpoint. D1 holds team data and search indexes. Workers KV stores OAuth grants. A read-only GitHub App fetches the Markdown from a private repository. A second GitHub App handles sign-in.
 
 You'll need a private copy of the template, a domain on Cloudflare and permission to register GitHub Apps for the repository owner. You can use a separate private repository for documents. Publish its `docs/` folder first, including the `<!-- studiowick:v1 -->` marker in `docs/index.md`. Members can read all published pages, supported media and commit subjects for those files.
 
@@ -76,8 +78,20 @@ Automated builds can supply `STUDIO_WORKER`, `STUDIO_REPO`, `STUDIO_BRANCH`, `ST
 
 ## Connect an assistant
 
-In the hosted app, open **Use in chat** to copy the Codex setup command. For other compatible MCP clients, use `https://team.example.com/mcp` using your own hostname. The server accepts a loopback OAuth callback under `/callback` or the default ChatGPT connector callback. If your ChatGPT client provides a dedicated callback, set `STUDIO_CHATGPT_REDIRECT_URI` to that exact ChatGPT URL at build time.
+1. In the hosted app, open **Use in chat** in the sidebar. Select **Copy command** and run it in a terminal with the Codex CLI installed.
+2. Sign in with an invited GitHub account. Check the client name and destination before you connect.
+3. Choose the permissions below, then select **Connect**. For a first test, ask Codex to find a project brief and list the open tasks linked to it.
 
-Sign in with an invited account and review the client name and destination. The base grant covers documents, discussions, task notes, team and activity. Task writes and private recording text have separate checkboxes. Recording permission includes transcripts and your private review notes. Leave it off unless you want that client to read them.
+| Permission | What the client can do |
+| --- | --- |
+| Read workspace (default) | Read published docs and discussions, tasks and notes, team logins and roles, and recent activity. |
+| Read recordings (optional) | Read transcripts, summaries and your private review notes, including speaker names and timestamps. You need [access to the recording archive](recordings.md#share-recordings-with-a-team) to see this option. |
+| Edit tasks (optional) | Create, change and archive tasks as you. This option appears for members who can edit tasks. |
 
-Try asking the client to find a project brief with `search_workspace` and list open work with `list_tasks`. The server checks membership on every call. Remove a member on Team to cut off their web and MCP access. Manage any direct GitHub access separately.
+Search covers documents and tasks by default. Once you've [shared a transcribed call](recordings.md#share-recordings-with-a-team) and granted recording access, ask explicitly for the transcript.
+
+> Find the part of the review transcript where we discussed shadows. Link to the timestamp and show me what the current lighting brief says.
+
+For other compatible MCP clients, replace the hostname in `https://team.example.com/mcp` with your own. The server accepts a loopback OAuth callback under `/callback` or the default ChatGPT connector callback. If your ChatGPT client provides a dedicated callback, set `STUDIO_CHATGPT_REDIRECT_URI` to that exact ChatGPT URL at build time.
+
+The server checks membership on every call. Remove a member on Team to cut off their web and MCP access. Manage any direct GitHub access separately.
