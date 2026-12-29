@@ -1,6 +1,14 @@
 # Studiowick
 
-Studiowick gives a small studio a shared task board, a Markdown library and an optional Discord recorder. Link a task to a paragraph in a project brief, then search the transcript to hear why the team made that choice.
+Studiowick is an open-source template for small studios building their own project workspace. One search covers your task board, Markdown briefs and transcripts from Discord reviews.
+
+Create a task called *Soften the shadows* from the lighting section of a brief. The artist who picks it up can jump straight back to that section from the board. If your team opts to record and transcribe the review, anyone with recording access can search for `shadows` and play the original feedback.
+
+## When to build on Studiowick
+
+If your studio writes briefs in Markdown, Studiowick can read them directly from your GitHub repository. The template handles sign-in, permissions and search, so your developer can start by [adding a dashboard view for urgent tasks that need an owner](guides/customize.md#add-a-dashboard-view).
+
+For a shared workspace, someone on your team needs to maintain a Cloudflare deployment and two GitHub Apps. If you just want to assign and track work, a managed task board is simpler.
 
 [Create a repository from this template](https://github.com/zenion/studiowick/generate) · [Team hosting](guides/hosting.md) · [Discord recorder](recorder/README.md) · [Customize the app](guides/customize.md)
 
