@@ -1,0 +1,6 @@
+[fmt]
+semi = false
+singleQuote = true
+printWidth = 115
+trailingComma = "all"
+ignorePatterns = ["*.md"]

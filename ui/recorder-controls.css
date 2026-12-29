@@ -1,0 +1,22 @@
+.ds-recorder.box {
+  margin-top: 22px;
+  padding: 16px 18px;
+}
+.ds-recorder .hint {
+  margin-top: 5px;
+}
+.ds-recorder .icon-btn {
+  color: var(--muted);
+}
+.ds-recorder .tag[data-status='recording'] {
+  color: #9c2a32;
+  background: #fbebed;
+}
+.ds-recorder .tag:is([data-status='starting'], [data-status='saving'], [data-status='stopping']) {
+  color: var(--accent);
+  background: #fef0d5;
+}
+.ds-recorder .tag:is([data-status='blocked'], [data-status='unavailable']) {
+  color: #9c2a32;
+  background: #fbebed;
+}

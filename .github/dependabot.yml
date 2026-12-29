@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: bun
+    directories:
+      - /
+      - /recorder
+    schedule:
+      interval: weekly
+    groups:
+      patch-updates:
+        update-types: [patch]

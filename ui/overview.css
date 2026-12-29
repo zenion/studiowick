@@ -1,0 +1,217 @@
+.home {
+  max-width: 1160px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.home-title {
+  margin: 6px 0 28px;
+}
+.home-title h1 {
+  max-width: 100%;
+}
+.home .subtle-link {
+  color: var(--accent);
+  font-weight: 540;
+  min-height: 36px;
+}
+.home .subtle-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.setup {
+  display: grid;
+  grid-template-columns: minmax(226px, 29%) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 1px 3px #20433205;
+}
+.steps {
+  background: #edf3ee;
+  border-right: 1px solid var(--line);
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 20px 14px;
+}
+.steps button {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  gap: 13px;
+  text-align: left;
+  justify-content: flex-start;
+  font-weight: 530;
+  color: var(--ink);
+}
+.steps button:hover {
+  background: #e1ece4;
+}
+.steps button svg:last-child {
+  margin-left: auto;
+  visibility: hidden;
+}
+.steps button[aria-pressed='true'] {
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow:
+    0 2px 5px #16422e0d,
+    0 0 0 1px #16422e14;
+}
+.steps button[aria-pressed='true'] svg:last-child {
+  visibility: visible;
+}
+.step-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(24px, 3.3vw, 48px);
+  min-width: 0;
+  min-height: 270px;
+}
+.step-details > * {
+  max-width: 100%;
+}
+.step-details h2 {
+  font-size: clamp(21px, 2vw, 25px);
+}
+.step-details p {
+  max-width: 58ch;
+  text-wrap: pretty;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.step-details form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  width: 100%;
+}
+.step-details form label {
+  flex: 1 1 250px;
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  font-weight: 560;
+  font-size: 14px;
+}
+.step-details input {
+  font-weight: 400;
+  font-size: 15px;
+  height: 44px;
+  border-color: #bccbc0;
+}
+.step-details input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #13645220;
+}
+.step-details form button {
+  min-height: 44px;
+}
+.step-details > .btn,
+.step-details > .btn-row {
+  margin-top: 8px;
+  white-space: normal;
+}
+.step-details .line-link {
+  color: var(--accent);
+}
+.overview-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(25px, 3.5vw, 60px);
+  margin-top: 36px;
+}
+.home-list .between {
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.home-list .line-link {
+  padding: 15px 2px;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.line-link strong {
+  flex: 1;
+  font-weight: 525;
+  font-size: 15px;
+}
+.line-link small {
+  max-width: 42%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.home > .home-list .line-link small:last-child {
+  width: min(120px, 25%);
+  text-align: right;
+}
+.home-list .line-link svg {
+  color: var(--accent);
+}
+.home-list .feed {
+  margin-top: 0;
+}
+.overview-row .quiet {
+  max-width: 250px;
+  margin: 42px auto 0;
+  line-height: 1.65;
+  text-align: center;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 1150px) {
+  .steps button {
+    gap: 9px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .home-title {
+    margin: 0 0 18px;
+  }
+  .home-title h1 {
+    font-size: clamp(20px, 5.9vw, 23px);
+  }
+  .setup,
+  .overview-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps {
+    padding: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .steps button {
+    min-height: 44px;
+    gap: 7px;
+    font-size: 14px;
+    padding: 8px;
+  }
+  .steps button svg:last-child {
+    display: none;
+  }
+  .step-details {
+    justify-content: flex-start;
+    padding: 22px 18px;
+    min-height: auto;
+  }
+  .step-details form button {
+    flex-grow: 1;
+  }
+  .step-details input {
+    font-size: 16px;
+  }
+  .overview-row {
+    margin-top: 24px;
+  }
+  .home > .home-list .line-link small:last-child {
+    display: none;
+  }
+}

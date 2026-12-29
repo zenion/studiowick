@@ -1,0 +1,45 @@
+{
+  "name": "studiowick",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "node": "^24.22.0 || ^26.12.0",
+    "bun": ">=1.5.0"
+  },
+  "scripts": {
+    "setup": "bun scripts/setup.ts",
+    "start": "bun run build && bun scripts/preview.ts",
+    "build": "bun scripts/build-ui.mjs",
+    "test": "node --test src/*.test.ts scripts/*.test.mjs",
+    "verify": "bun check && bun lint --format stylish src ui scripts *.ts && bun fmt --check && bun run test && bun run build && bun scripts/smoke.mjs",
+    "check:recorder": "bun run --cwd recorder verify",
+    "cf:build": "bun run build && cf build --mode production",
+    "cf:migrate": "node scripts/deploy.mjs --migrate",
+    "cf:deploy": "bun run build && node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.2",
+    "@fontsource-variable/public-sans": "^6.0.1",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "aws4fetch": "^1.0.20",
+    "lucide-react": "^0.577.0",
+    "mermaid": "^12.4.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260301.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "cf": "1.1.0",
+    "wrangler": "4.176.0"
+  },
+  "license": "MIT",
+  "description": "A shared workspace for a small studio's documents, tasks and Discord recordings."
+}

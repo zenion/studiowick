@@ -1,0 +1,39 @@
+{
+  "name": "studiowick-recorder",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "scripts": {
+    "start": "bun bot.mjs",
+    "setup": "bun setup.mjs",
+    "doctor": "bun doctor.mjs",
+    "test": "bun test ./test --timeout 20000",
+    "register": "bun register.mjs",
+    "check": "bun check --no-script -p host/tsconfig.json",
+    "lint": "bun lint --no-script --format stylish *.mjs host test *.config.ts",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "verify": "bun run lint && bun run format:check && bun run cf:test && bun run test",
+    "cf:test": "bun run check && bun test ./host --timeout 20000",
+    "cf:build": "cf build --mode production",
+    "cf:deploy": "cf deploy --no-provision"
+  },
+  "dependencies": {
+    "@discordjs/voice": "0.19.2",
+    "@noble/ciphers": "2.5.0",
+    "aws4fetch": "1.0.20",
+    "discord.js": "14.28.1",
+    "opus-decoder": "0.7.12",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261208.1",
+    "@types/node": "24.19.5",
+    "cf": "1.1.0",
+    "wrangler": "4.176.0"
+  }
+}

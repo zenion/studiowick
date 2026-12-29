@@ -1,0 +1,12 @@
+**
+!scripts/
+scripts/**
+!scripts/session-upload.ts
+!recorder/
+recorder/**
+!recorder/package.json
+!recorder/bun.lock
+!recorder/*.mjs
+!recorder/test/
+recorder/test/**
+!recorder/test/*.test.mjs
